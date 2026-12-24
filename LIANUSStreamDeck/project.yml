@@ -1,0 +1,30 @@
+name: LIANUSStreamDeck
+options:
+  bundleIdPrefix: de.lianus
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  StreamDeckKit:
+    url: https://github.com/elgatosf/streamdeck-kit-ipad.git
+    from: 1.0.0
+targets:
+  LIANUSStreamDeck:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.lianus.streamdeck
+        PRODUCT_NAME: LIANUS Stream Deck
+        INFOPLIST_KEY_CFBundleDisplayName: LIANUS Deck
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_UIUserInterfaceStyle: Dark
+        TARGETED_DEVICE_FAMILY: "2"
+        SWIFT_VERSION: "5.9"
+        CODE_SIGN_ENTITLEMENTS: LIANUSStreamDeck.entitlements
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+    dependencies:
+      - package: StreamDeckKit
+        product: StreamDeckKit
