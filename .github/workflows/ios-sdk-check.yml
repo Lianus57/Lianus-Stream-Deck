@@ -1,4 +1,4 @@
-name: iPad SDK compatibility check
+name: LIANUS iPad app build
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-elgato-example:
+  build-ipad-simulator:
     runs-on: macos-14
     steps:
       - name: Check out LIANUS project
@@ -15,14 +15,19 @@ jobs:
       - name: Check Xcode
         run: xcodebuild -version
 
-      - name: Check out Elgato's official SDK
-        run: git clone --depth 1 https://github.com/elgatosf/streamdeck-kit-ipad.git /tmp/streamdeck-kit-ipad
+      - name: Install XcodeGen
+        run: brew install xcodegen
 
-      - name: Build Elgato iPad example in simulator
-        working-directory: /tmp/streamdeck-kit-ipad/Example
+      - name: Generate Xcode project
+        working-directory: LIANUSStreamDeck
+        run: xcodegen generate --spec project.yml
+
+      - name: Build LIANUS app for iPad Simulator
+        working-directory: LIANUSStreamDeck
         run: |
           xcodebuild \
-            -scheme "StreamDeckKitExample App" \
+            -project LIANUSStreamDeck.xcodeproj \
+            -scheme LIANUSStreamDeck \
             -destination "generic/platform=iOS Simulator" \
             -skipMacroValidation \
             CODE_SIGNING_ALLOWED=NO \
