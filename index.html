@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07101f"><title>LIANUS Control</title>
+<style>
+:root{color-scheme:dark;--bg:#070d18;--panel:#101b2d;--line:#203653;--blue:#168cff;--muted:#91a7c3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#12345b 0,transparent 55%),var(--bg);color:#edf5ff;font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(100%,760px);margin:auto;padding:16px 14px 28px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.brand{font-weight:900;letter-spacing:3px;font-size:20px}.brand span{color:#39a4ff}.live{font-size:11px;color:#8fbce8;border:1px solid #244c74;border-radius:20px;padding:6px 10px}
+h1{font-size:21px;margin:6px 0 3px}.sub{color:var(--muted);font-size:12px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:104px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#14243b,#0d1727);padding:14px;text-align:left;color:inherit;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}.tile:active{transform:scale(.985)}.tile strong{font-size:14px}.tile small{color:var(--muted);font-size:11px}.symbol{font-size:22px;color:#4eafff}.wide{grid-column:span 2;min-height:118px}.timer{font-size:30px;font-weight:800;letter-spacing:2px;font-variant-numeric:tabular-nums}.actions{display:flex;gap:8px;margin-top:8px}.mini{background:#152c48;border:1px solid #2a5b8d;color:#dceeff;border-radius:10px;padding:8px 12px;font-weight:650}.panel{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:#0d1727;padding:14px}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.panel h2{font-size:14px;margin:0}.hint{font-size:11px;color:var(--muted);line-height:1.45}.subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.subgrid button{padding:12px 8px;border:1px solid #254363;border-radius:11px;background:#12243a;color:#e8f4ff;font-weight:650}.subgrid button:active,.mini:active{background:#1b4773}.hidden{display:none}.status{color:#8fbce8;font-size:11px;margin-top:10px}
+@media(min-width:600px){main{padding-top:22px}.tile{min-height:125px}.wide{min-height:140px}}
+</style></head>
+<body><main>
+<header class="top"><div class="brand">LIANUS<span>.</span></div><div class="live">CONTROL PANEL · IPAD</div></header>
+<h1>Stream Control</h1><div class="sub">Dein Dashboard für den Stream – optimiert für Split Screen.</div>
+<section class="grid">
+<button class="tile" id="mic"><span class="symbol">◉</span><strong>Mikrofon</strong><small id="micState">Status nur hier angezeigt</small></button>
+<button class="tile" id="chat"><span class="symbol">▤</span><strong>Twitch Chat</strong><small>Chat im Browser öffnen</small></button>
+<button class="tile" id="hue"><span class="symbol">✦</span><strong>Hue</strong><small>Lichtsteuerung öffnen</small></button>
+<button class="tile" id="scenes"><span class="symbol">▦</span><strong>Szenen</strong><small>Stream-Abläufe</small></button>
+<div class="tile wide"><div><strong>STREAM TIMER</strong><div class="timer" id="clock">00:00:00</div></div><div class="actions"><button class="mini" id="start">Start</button><button class="mini" id="pause">Pause</button><button class="mini" id="reset">Reset</button></div></div>
+</section>
+<section class="panel hidden" id="huePanel"><div class="panelhead"><h2>HUE · LICHT</h2><button class="mini close">Schließen</button></div><div class="subgrid"><button data-note="Hue Ein/Aus muss noch verbunden werden">Ein / Aus</button><button data-note="Helligkeit muss noch mit Hue verbunden werden">Helligkeit</button><button data-note="Farben müssen noch mit Hue verbunden werden">Farben</button><button data-note="Hue-Szenen müssen noch verbunden werden">Gaming / Stream / Relax</button></div><p class="hint">Die Oberfläche ist vorbereitet. Für echte Lampensteuerung muss deine Hue Bridge noch angebunden werden.</p></section>
+<section class="panel hidden" id="scenePanel"><div class="panelhead"><h2>STREAM-SZENEN</h2><button class="mini close">Schließen</button></div><div class="subgrid"><button data-note="Starting Soon ausgewählt (nur Anzeige)">Starting Soon</button><button data-note="Gameplay ausgewählt (nur Anzeige)">Gameplay</button><button data-note="BRB ausgewählt (nur Anzeige)">BRB</button><button data-note="Stream Ende ausgewählt (nur Anzeige)">Stream Ende</button></div><p class="hint">Die Auswahl zeigt hier zunächst nur den gewünschten Ablauf. Zum Umschalten echter Stream-Szenen ist eine Verbindung zu deiner Streaming-Software nötig.</p></section>
+<div class="status" id="status">Bereit. Physische Stream-Deck-Tasten bleiben separat über Stream Deck Connect / Camo steuerbar.</div>
+</main>
+<script>
+let elapsed=0, running=false, tick=null;const clock=document.getElementById('clock');
+function draw(){let s=elapsed,h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;clock.textContent=[h,m,r].map(v=>String(v).padStart(2,'0')).join(':')}
+document.getElementById('start').onclick=()=>{if(!running){running=true;tick=setInterval(()=>{elapsed++;draw()},1000);document.getElementById('status').textContent='Timer läuft.'}};
+document.getElementById('pause').onclick=()=>{running=false;clearInterval(tick);document.getElementById('status').textContent='Timer pausiert.'};
+document.getElementById('reset').onclick=()=>{running=false;clearInterval(tick);elapsed=0;draw();document.getElementById('status').textContent='Timer zurückgesetzt.'};
+document.getElementById('mic').onclick=()=>{document.getElementById('status').textContent='Hinweis: Dieser Website-Button schaltet dein Mikrofon nicht stumm. Nutze dafür deine Stream-Deck-/Camo-Steuerung.'};
+document.getElementById('chat').onclick=()=>{document.getElementById('status').textContent='Öffne deinen Twitch-Kanal im Browser und wähle dort den Chat.';window.open('https://www.twitch.tv/directory','_blank','noopener')};
+function show(id){document.getElementById('huePanel').classList.add('hidden');document.getElementById('scenePanel').classList.add('hidden');document.getElementById(id).classList.remove('hidden')}
+document.getElementById('hue').onclick=()=>show('huePanel');document.getElementById('scenes').onclick=()=>show('scenePanel');
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('.panel').classList.add('hidden'));
+document.querySelectorAll('[data-note]').forEach(b=>b.onclick=()=>document.getElementById('status').textContent=b.dataset.note);
+draw();
+</script></body></html>
