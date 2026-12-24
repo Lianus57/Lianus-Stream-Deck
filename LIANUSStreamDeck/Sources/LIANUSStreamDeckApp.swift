@@ -32,10 +32,8 @@ final class DeckState: ObservableObject {
         case "scenes":
             if index == 5 { page = "main" }
             else {
-                let scenes = ["Starting Soon", "Gameplay", "BRB", "Stream End", "Zurück"]
-                if index < scenes.count {
-                    if index == 4 { page = "main" } else { selectedScene = scenes[index] }
-                }
+                let scenes = ["Starting Soon", "Gameplay", "BRB", "Stream End"]
+                if index < scenes.count { selectedScene = scenes[index] }
             }
         default:
             switch index {
@@ -49,7 +47,6 @@ final class DeckState: ObservableObject {
 }
 
 struct LianusDeckLayout: View {
-    @Environment(\.streamDeckViewContext.index) private var keyIndex
     @ObservedObject private var state = DeckState.shared
 
     var body: some View {
@@ -66,11 +63,10 @@ struct LianusDeckLayout: View {
 
     @ViewBuilder
     private func keyContent(_ index: Int) -> some View {
-        let title = titleFor(index)
         VStack(spacing: 5) {
             Image(systemName: symbolFor(index))
                 .font(.system(size: 19, weight: .bold))
-            Text(title)
+            Text(titleFor(index))
                 .font(.system(size: 9, weight: .bold))
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
@@ -137,9 +133,13 @@ struct DashboardView: View {
                         HStack { Text("Mikrofon"); Spacer(); Text(state.muted ? "Stumm" : "Aktiv").foregroundStyle(state.muted ? .red : .green) }
                         HStack { Text("Aktuelle Szene"); Spacer(); Text(state.selectedScene).foregroundStyle(.cyan) }
                         HStack { Text("Stream-Timer"); Spacer(); Text(timerText).monospacedDigit().foregroundStyle(.cyan) }
+                        Button(state.streamStartedAt == nil ? "Stream-Timer starten" : "Stream-Timer zurücksetzen") {
+                            state.streamStartedAt = state.streamStartedAt == nil ? Date() : nil
+                        }
+                        .buttonStyle(.borderedProminent).tint(.blue)
                     }
                     .padding().background(.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 14))
-                    Text("Hinweis: Die App zeigt zunächst Layout und Tastenstatus. Twitch-, Hue- und Szenen-Aktionen werden erst nach Verbindung der jeweiligen Dienste steuerbar.")
+                    Text("Die App zeigt zunächst Layout und Tastenstatus. Twitch-, Hue- und Szenen-Aktionen benötigen noch die Verbindung der jeweiligen Dienste. Der Mikrofonknopf ändert aktuell nur den App-Status und schaltet noch nicht den Focusrite-Audio-Weg stumm.")
                         .font(.footnote).foregroundStyle(.white.opacity(0.55)).multilineTextAlignment(.center)
                 }.padding()
             }
