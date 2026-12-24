@@ -1,32 +1,17 @@
 # LIANUS Stream Deck
 
-Eine eigene iPadOS-App für das **Elgato Stream Deck Mini**, aufgebaut mit Elgatos offiziellem StreamDeckKit.
+Native iPadOS app prototype for the Elgato Stream Deck Mini using Elgato's official [Stream Deck Kit for iPad](https://github.com/elgatosf/streamdeck-kit-ipad).
 
-## Zieloberfläche
+## Current prototype
+- Six-key Mini layout with dark navy / cyan LIANUS styling.
+- Microphone mute state toggle (app UI / device key state only; it does not yet mute the RØDE/Focusrite audio path).
+- Hue and Scenes folder navigation prototypes.
+- iPad dashboard showing connection status and stream timer display.
 
-- Mikrofon stummschalten
-- Twitch-Chat öffnen
-- Hue-Steuerung
-- Zuschaueranzeige
-- Stream-Timer
-- Szenen-/Ordnerseiten: Startet gleich, Gameplay, BRB und Stream-Ende
+## Important limitations
+This is an early prototype. Twitch chat, viewer count, Philips Hue control, scene switching, and actual microphone/audio muting require integrations with those services and/or the streaming software. A Stream Deck key can only control those systems when a supported control path is connected.
 
-## Wichtige technische Grenze
+The Elgato SDK requires Stream Deck Connect and the iPadOS **Communicates with Drivers** entitlement. Building a simulator app does not grant that entitlement or prove that a signed app can be installed on a physical iPad.
 
-Eine normale Website kann das physische Stream Deck Mini auf iPadOS nicht direkt steuern. Dafür ist eine native iPadOS-App nötig, die Elgatos StreamDeckKit und die Stream Deck Connect-Treiberintegration verwendet.
-
-## Status
-
-Dieses Repository ist die Projektbasis. Der nächste Schritt ist die native App mit Elgatos SDK und der erforderlichen iPadOS-Treiberberechtigung. Ein erfolgreicher Simulator-Build allein beweist noch nicht, dass die App auf einem echten iPad installiert und mit dem Stream Deck verbunden werden kann.
-
-## Voraussetzungen
-
-- iPadOS 16 oder neuer
-- Stream Deck Connect mit aktiviertem Stream Deck Device Driver
-- Xcode 15 oder neuer für den iOS-Simulator-/App-Build
-- Elgato StreamDeckKit: https://github.com/elgatosf/streamdeck-kit-ipad
-
-## Quellen
-
-- [Elgato Stream Deck Kit für iPad](https://github.com/elgatosf/streamdeck-kit-ipad)
-- [Elgato iPad-Dokumentation](https://docs.elgato.com/ipad/)
+## Build
+The Xcode project is generated from `project.yml` using XcodeGen. See GitHub Actions for the simulator build check.
