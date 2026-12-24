@@ -5,9 +5,13 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: lianus-ipad-build
+  cancel-in-progress: false
+
 jobs:
   build-ipad-simulator:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Check out LIANUS project
         uses: actions/checkout@v4
