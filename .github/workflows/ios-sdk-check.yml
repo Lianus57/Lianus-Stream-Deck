@@ -6,12 +6,12 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: lianus-ipad-build-macos14
+  group: lianus-ipad-build-macos15
   cancel-in-progress: false
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Check out LIANUS project
         uses: actions/checkout@v4
