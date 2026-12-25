@@ -1,41 +1,173 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07101f"><title>LIANUS Control</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e19">
+<meta name="description" content="LIANUS Stream Deck – persönliches Stream-Control-Dashboard">
+<title>LIANUS CONTROL</title>
+<link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{color-scheme:dark;--bg:#070d18;--panel:#101b2d;--line:#203653;--blue:#168cff;--muted:#91a7c3}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#12345b 0,transparent 55%),var(--bg);color:#edf5ff;font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-main{width:min(100%,760px);margin:auto;padding:16px 14px 28px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.brand{font-weight:900;letter-spacing:3px;font-size:20px}.brand span{color:#39a4ff}.live{font-size:11px;color:#8fbce8;border:1px solid #244c74;border-radius:20px;padding:6px 10px}
-h1{font-size:21px;margin:6px 0 3px}.sub{color:var(--muted);font-size:12px;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:104px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#14243b,#0d1727);padding:14px;text-align:left;color:inherit;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}.tile:active{transform:scale(.985)}.tile strong{font-size:14px}.tile small{color:var(--muted);font-size:11px}.symbol{font-size:22px;color:#4eafff}.wide{grid-column:span 2;min-height:118px}.timer{font-size:30px;font-weight:800;letter-spacing:2px;font-variant-numeric:tabular-nums}.actions{display:flex;gap:8px;margin-top:8px}.mini{background:#152c48;border:1px solid #2a5b8d;color:#dceeff;border-radius:10px;padding:8px 12px;font-weight:650}.panel{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:#0d1727;padding:14px}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.panel h2{font-size:14px;margin:0}.hint{font-size:11px;color:var(--muted);line-height:1.45}.subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.subgrid button{padding:12px 8px;border:1px solid #254363;border-radius:11px;background:#12243a;color:#e8f4ff;font-weight:650}.subgrid button:active,.mini:active{background:#1b4773}.hidden{display:none}.status{color:#8fbce8;font-size:11px;margin-top:10px}
-@media(min-width:600px){main{padding-top:22px}.tile{min-height:125px}.wide{min-height:140px}}
-</style></head>
-<body><main>
-<header class="top"><div class="brand">LIANUS<span>.</span></div><div class="live">CONTROL PANEL · IPAD</div></header>
-<h1>Stream Control</h1><div class="sub">Dein Dashboard für den Stream – optimiert für Split Screen.</div>
-<section class="grid">
-<button class="tile" id="mic"><span class="symbol">◉</span><strong>Mikrofon</strong><small id="micState">Status nur hier angezeigt</small></button>
-<button class="tile" id="chat"><span class="symbol">▤</span><strong>Twitch Chat</strong><small>Chat im Browser öffnen</small></button>
-<button class="tile" id="hue"><span class="symbol">✦</span><strong>Hue</strong><small>Lichtsteuerung öffnen</small></button>
-<button class="tile" id="scenes"><span class="symbol">▦</span><strong>Szenen</strong><small>Stream-Abläufe</small></button>
-<div class="tile wide"><div><strong>STREAM TIMER</strong><div class="timer" id="clock">00:00:00</div></div><div class="actions"><button class="mini" id="start">Start</button><button class="mini" id="pause">Pause</button><button class="mini" id="reset">Reset</button></div></div>
+:root{color-scheme:dark;--bg:#080e19;--panel:#101b2c;--panel2:#14243a;--line:#263c59;--blue:#168cff;--cyan:#59c2ff;--text:#eff6ff;--muted:#91a5bf;--green:#42d39b;--red:#ff667d;--shadow:0 18px 55px #0006}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{background:radial-gradient(ellipse at 50% -20%,#12345a 0,transparent 52%),linear-gradient(180deg,#0a1422,#080e19 60%);min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.app{width:min(1120px,100%);margin:auto;padding:16px 14px 36px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{font-weight:950;letter-spacing:3px;font-size:21px}.brand b{color:var(--cyan)}.top-actions{display:flex;gap:8px;align-items:center}.pill{border:1px solid #2d4d70;background:#10223a;color:#a9d8ff;border-radius:30px;padding:7px 11px;font-size:10px;font-weight:800;letter-spacing:.8px}.iconbtn{border:1px solid var(--line);background:#122139;border-radius:11px;width:40px;height:40px;font-size:17px}
+.header{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:15px}.header h1{font-size:clamp(21px,4vw,28px);margin:0 0 4px}.header p{margin:0;color:var(--muted);font-size:12px}.editbtn{background:linear-gradient(135deg,#168cff,#0864bd);border:0;border-radius:11px;padding:10px 14px;font-weight:800;box-shadow:0 7px 22px #0879dd44}
+.deck-shell{background:linear-gradient(145deg,#111e31,#0c1523);border:1px solid #29415f;border-radius:22px;padding:clamp(12px,3vw,22px);box-shadow:var(--shadow)}.deck-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.deck-label{font-size:11px;letter-spacing:1.6px;font-weight:900;color:#b8d7f6}.deck-page{font-size:11px;color:var(--muted)}.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.key{position:relative;min-height:112px;border:1px solid #2b4565;border-radius:16px;background:linear-gradient(145deg,#1a2c45,#101b2d);padding:13px 9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;box-shadow:inset 0 1px #ffffff0b,0 6px 14px #0003;transition:transform .12s,border-color .12s,background .12s;overflow:hidden}.key:active{transform:scale(.97)}.key .glyph{font-size:27px;line-height:1;color:var(--cyan);filter:drop-shadow(0 0 9px #168cff66)}.key .keyname{font-size:12px;font-weight:850;line-height:1.25;overflow-wrap:anywhere}.key .sub{font-size:9px;color:var(--muted);font-weight:650}.key.active{border-color:#168cff;background:linear-gradient(145deg,#163d64,#11243b)}.key.off .glyph{color:#ff7187}.key.folder:after{content:"›";position:absolute;right:9px;top:6px;color:#8abbe9;font-size:20px}.key.empty{border-style:dashed;background:#0d1828;color:#52677f}.key.empty .glyph{color:#506783}.key.editing{border-color:#f0b44e;border-style:dashed}.key .editmark{position:absolute;right:8px;top:7px;color:#ffc96b;font-size:11px}
+.deck-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;color:var(--muted);font-size:10px}.pagebar{display:flex;gap:6px;align-items:center}.pagebar button{border:1px solid var(--line);background:#122139;border-radius:8px;padding:5px 10px}.pagebar button:disabled{opacity:.35}
+.widgets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.widget{border:1px solid var(--line);border-radius:15px;background:#0e1929;padding:13px}.widget-head{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:1px;color:#b7d5f3;font-weight:850}.timer{font-size:27px;font-weight:900;letter-spacing:2px;font-variant-numeric:tabular-nums;margin:8px 0}.widget-actions{display:flex;gap:6px;flex-wrap:wrap}.smallbtn{border:1px solid #2a4b70;background:#152b45;border-radius:8px;padding:7px 10px;font-size:10px;font-weight:800}.smallbtn.primary{background:#126fc2;border-color:#168cff}.hint{font-size:10px;color:var(--muted);line-height:1.45;margin:8px 0 0}.status{border:1px solid #203957;background:#0c1929;border-radius:12px;margin-top:12px;padding:10px 12px;color:#a7c7e7;font-size:11px;min-height:38px}
+.notice{font-size:10px;color:#91a5bf;line-height:1.5;margin:12px 3px 0}.modal-backdrop{position:fixed;inset:0;background:#020711c9;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal-backdrop.open{display:flex}.modal{width:min(440px,100%);max-height:90vh;overflow:auto;border:1px solid #315174;border-radius:19px;background:#101d30;box-shadow:var(--shadow);padding:18px}.modal h2{font-size:17px;margin:0 0 14px}.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:11px;color:#a9c2de;font-weight:750}.field input,.field select{width:100%;background:#091422;border:1px solid #2a4564;border-radius:9px;color:var(--text);padding:11px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.modal-actions{display:flex;justify-content:space-between;gap:8px;margin-top:16px}.modal-actions .right{display:flex;gap:8px}.danger{border-color:#79374a;background:#3a1723;color:#ff9daf}.mutedbtn{border:1px solid var(--line);background:#15243a;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:800}.savebtn{border:0;background:#168cff;color:white;border-radius:9px;padding:9px 14px;font-size:11px;font-weight:900}.folderbar{display:flex;align-items:center;gap:8px;margin-bottom:12px}.folderbar button{border:1px solid var(--line);background:#13253c;border-radius:9px;padding:8px 11px;font-size:11px}.folderbar strong{font-size:12px}.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.toolbar button{border:1px solid var(--line);background:#122139;border-radius:9px;padding:8px 10px;font-size:10px;font-weight:800}
+@media(min-width:650px){.app{padding:24px}.key{min-height:145px}.key .glyph{font-size:32px}.key .keyname{font-size:13px}.keys{gap:14px}.widgets{grid-template-columns:1fr 1fr}.deck-shell{padding:22px}}
+@media(max-width:380px){.key{min-height:96px;padding:9px 5px}.key .keyname{font-size:10px}.key .glyph{font-size:23px}.pill{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar"><div class="brand">LIANUS<b>.</b></div><div class="top-actions"><span class="pill">STREAM CONTROL</span><button class="iconbtn" id="settingsBtn" aria-label="Einstellungen">⚙</button></div></header>
+<section class="header"><div><h1>Stream Deck</h1><p>Dein persönliches Control Center.</p></div><button class="editbtn" id="editBtn">✎ Bearbeiten</button></section>
+<div class="deck-shell">
+<div class="deck-top"><span class="deck-label" id="deckTitle">MAIN DECK</span><span class="deck-page" id="pageCount">Seite 1</span></div>
+<div class="folderbar" id="folderBar" hidden><button id="backBtn">← Zurück</button><strong id="folderName">Ordner</strong></div>
+<div class="keys" id="keys"></div>
+<div class="deck-footer"><span id="editHint">6 Tasten · 3 × 2 Layout</span><div class="pagebar"><button id="prevPage">‹</button><span id="pageNum">1 / 1</span><button id="nextPage">›</button></div></div>
+</div>
+<section class="widgets">
+<div class="widget"><div class="widget-head"><span>STREAM TIMER</span><span>◷</span></div><div class="timer" id="timer">00:00:00</div><div class="widget-actions"><button class="smallbtn primary" id="timerStart">Start</button><button class="smallbtn" id="timerPause">Pause</button><button class="smallbtn" id="timerReset">Reset</button></div></div>
+<div class="widget"><div class="widget-head"><span>QUICK LINKS</span><span>↗</span></div><div class="widget-actions" style="margin-top:12px"><button class="smallbtn" id="openTwitch">Twitch</button><button class="smallbtn" id="openCamo">Camo</button><button class="smallbtn" id="openHue">Hue</button></div><p class="hint">Öffnet die jeweiligen Dienste oder Apps, soweit auf deinem iPad verfügbar.</p></div>
 </section>
-<section class="panel hidden" id="huePanel"><div class="panelhead"><h2>HUE · LICHT</h2><button class="mini close">Schließen</button></div><div class="subgrid"><button data-note="Hue Ein/Aus muss noch verbunden werden">Ein / Aus</button><button data-note="Helligkeit muss noch mit Hue verbunden werden">Helligkeit</button><button data-note="Farben müssen noch mit Hue verbunden werden">Farben</button><button data-note="Hue-Szenen müssen noch verbunden werden">Gaming / Stream / Relax</button></div><p class="hint">Die Oberfläche ist vorbereitet. Für echte Lampensteuerung muss deine Hue Bridge noch angebunden werden.</p></section>
-<section class="panel hidden" id="scenePanel"><div class="panelhead"><h2>STREAM-SZENEN</h2><button class="mini close">Schließen</button></div><div class="subgrid"><button data-note="Starting Soon ausgewählt (nur Anzeige)">Starting Soon</button><button data-note="Gameplay ausgewählt (nur Anzeige)">Gameplay</button><button data-note="BRB ausgewählt (nur Anzeige)">BRB</button><button data-note="Stream Ende ausgewählt (nur Anzeige)">Stream Ende</button></div><p class="hint">Die Auswahl zeigt hier zunächst nur den gewünschten Ablauf. Zum Umschalten echter Stream-Szenen ist eine Verbindung zu deiner Streaming-Software nötig.</p></section>
-<div class="status" id="status">Bereit. Physische Stream-Deck-Tasten bleiben separat über Stream Deck Connect / Camo steuerbar.</div>
-</main>
+<div class="status" id="status" role="status">Bereit. Öffne „Bearbeiten“, um deine Tasten anzupassen.</div>
+<p class="notice">Hinweis: Diese Web-App steuert zunächst die virtuelle Oberfläche. Sie kann nicht direkt die physischen Tasten des Stream Deck Mini, dein Mikrofon, Philips Hue oder OBS schalten. Dafür sind zusätzliche native Integrationen oder Verbindungen nötig. Deine Einstellungen werden lokal in diesem Browser gespeichert.</p>
+<div class="toolbar"><button id="addBtn">＋ Taste hinzufügen</button><button id="resetLayout">Layout zurücksetzen</button><button id="exportBtn">Backup exportieren</button><button id="importBtn">Backup importieren</button><input id="importFile" type="file" accept="application/json" hidden></div>
+</div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Taste bearbeiten</h2><div id="modalBody"></div><div class="modal-actions"><button class="mutedbtn danger" id="deleteKey">Löschen</button><div class="right"><button class="mutedbtn" id="cancelModal">Abbrechen</button><button class="savebtn" id="saveKey">Speichern</button></div></div></div></div>
 <script>
-let elapsed=0, running=false, tick=null;const clock=document.getElementById('clock');
-function draw(){let s=elapsed,h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;clock.textContent=[h,m,r].map(v=>String(v).padStart(2,'0')).join(':')}
-document.getElementById('start').onclick=()=>{if(!running){running=true;tick=setInterval(()=>{elapsed++;draw()},1000);document.getElementById('status').textContent='Timer läuft.'}};
-document.getElementById('pause').onclick=()=>{running=false;clearInterval(tick);document.getElementById('status').textContent='Timer pausiert.'};
-document.getElementById('reset').onclick=()=>{running=false;clearInterval(tick);elapsed=0;draw();document.getElementById('status').textContent='Timer zurückgesetzt.'};
-document.getElementById('mic').onclick=()=>{document.getElementById('status').textContent='Hinweis: Dieser Website-Button schaltet dein Mikrofon nicht stumm. Nutze dafür deine Stream-Deck-/Camo-Steuerung.'};
-document.getElementById('chat').onclick=()=>{document.getElementById('status').textContent='Öffne deinen Twitch-Kanal im Browser und wähle dort den Chat.';window.open('https://www.twitch.tv/directory','_blank','noopener')};
-function show(id){document.getElementById('huePanel').classList.add('hidden');document.getElementById('scenePanel').classList.add('hidden');document.getElementById(id).classList.remove('hidden')}
-document.getElementById('hue').onclick=()=>show('huePanel');document.getElementById('scenes').onclick=()=>show('scenePanel');
-document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('.panel').classList.add('hidden'));
-document.querySelectorAll('[data-note]').forEach(b=>b.onclick=()=>document.getElementById('status').textContent=b.dataset.note);
-draw();
-</script></body></html>
+(function(){
+"use strict";
+const STORAGE="lianus-streamdeck-web-v1";
+const defaults=[
+{id:"mic",label:"Mic Mute",icon:"🎙️",type:"toggle",color:"#168cff",value:false,desc:"Lokaler Demo-Schalter"},
+{id:"chat",label:"Twitch Chat",icon:"💬",type:"url",url:"https://www.twitch.tv/popout/",color:"#8b5cf6",desc:"Chat öffnen"},
+{id:"hue",label:"Hue",icon:"💡",type:"folder",color:"#e5ad42",children:[
+{id:"hueon",label:"Licht Ein/Aus",icon:"💡",type:"toggle",color:"#e5ad42",value:false},
+{id:"brightness",label:"Helligkeit",icon:"☀️",type:"message",message:"Hue-Verbindung ist noch nicht eingerichtet.",color:"#e5ad42"},
+{id:"color",label:"Farben",icon:"🎨",type:"message",message:"Hue-Verbindung ist noch nicht eingerichtet.",color:"#e5ad42"},
+{id:"relax",label:"Gaming / Stream / Relax",icon:"🌈",type:"message",message:"Hue-Szenen benötigen eine Hue-Bridge-Integration.",color:"#e5ad42"}]},
+{id:"viewer",label:"Viewer",icon:"👥",type:"message",message:"Für Live-Viewerzahlen wird eine Twitch-API-Verbindung benötigt.",color:"#25b98a"},
+{id:"timer",label:"Stream Timer",icon:"⏱️",type:"timer",color:"#168cff"},
+{id:"scenes",label:"Szenen",icon:"🎬",type:"folder",color:"#168cff",children:[
+{id:"soon",label:"Starting Soon",icon:"🌙",type:"message",message:"Starting Soon ausgewählt. OBS muss noch verbunden werden.",color:"#168cff"},
+{id:"gameplay",label:"Gameplay",icon:"🎮",type:"message",message:"Gameplay ausgewählt. OBS muss noch verbunden werden.",color:"#168cff"},
+{id:"brb",label:"BRB",icon:"☕",type:"message",message:"BRB ausgewählt. OBS muss noch verbunden werden.",color:"#168cff"},
+{id:"end",label:"Stream Ende",icon:"🏁",type:"message",message:"Stream Ende ausgewählt. OBS muss noch verbunden werden.",color:"#168cff"}]}
+];
+let state=load(),editing=false,currentFolder=null,page=0,editTarget=null,timerSeconds=0,timerRunning=false,timerInterval=null;
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function load(){try{const s=JSON.parse(localStorage.getItem(STORAGE));if(s&&Array.isArray(s.keys))return s}catch(e){}return {keys:clone(defaults)}}
+function save(){localStorage.setItem(STORAGE,JSON.stringify(state))}
+function currentList(){if(!currentFolder)return state.keys;const f=findKey(state.keys,currentFolder);return f&&Array.isArray(f.children)?f.children:state.keys}
+function findKey(list,id){for(const k of list){if(k.id===id)return k;if(k.children){const found=findKey(k.children,id);if(found)return found}}return null}
+function parentList(id,list){for(const k of list){if(k.children){if(k.children.some(x=>x.id===id))return k.children;const p=parentList(id,k.children);if(p)return p}}return list}
+function setStatus(t){document.getElementById("status").textContent=t}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ const list=currentList(),keys=document.getElementById("keys");keys.innerHTML="";
+ document.getElementById("deckTitle").textContent=currentFolder?(findKey(state.keys,currentFolder)||{}).label.toUpperCase():"MAIN DECK";
+ document.getElementById("folderBar").hidden=!currentFolder;
+ document.getElementById("folderName").textContent=currentFolder?(findKey(state.keys,currentFolder)||{}).label:"";
+ const totalPages=Math.max(1,Math.ceil(list.length/6));page=Math.min(page,totalPages-1);
+ const shown=list.slice(page*6,page*6+6);
+ for(let i=0;i<6;i++){
+  const k=shown[i],b=document.createElement("button");b.className="key"+(!k?" empty":"")+(k&&k.type==="folder"?" folder":"")+(k&&k.type==="toggle"&&k.value?" active":"")+(k&&k.type==="toggle"&&!k.value?" off":"")+(editing&&k?" editing":"");
+  if(!k){b.innerHTML='<span class="glyph">＋</span><span class="keyname">Freie Taste</span><span class="sub">Hinzufügen</span>';b.onclick=()=>openEditor(null,page*6+i);keys.appendChild(b);continue}
+  b.innerHTML='<span class="glyph">'+esc(k.icon||"●")+'</span><span class="keyname">'+esc(k.label)+'</span><span class="sub">'+esc(typeName(k.type))+'</span>'+(editing?'<span class="editmark">✎</span>':"");
+  if(k.color)b.style.borderBottom="3px solid "+k.color;
+  b.onclick=()=>{if(editing){openEditor(k.id);return}runKey(k)};
+  keys.appendChild(b);
+ }
+ document.getElementById("pageCount").textContent="Seite "+(page+1);
+ document.getElementById("pageNum").textContent=(page+1)+" / "+totalPages;
+ document.getElementById("prevPage").disabled=page===0;document.getElementById("nextPage").disabled=page>=totalPages-1;
+ document.getElementById("editBtn").textContent=editing?"✓ Fertig":"✎ Bearbeiten";
+ document.getElementById("editHint").textContent=editing?"Taste antippen zum Bearbeiten":"6 Tasten pro Seite · "+list.length+" Tasten";
+ document.getElementById("addBtn").style.display=editing?"inline-block":"none";
+ document.getElementById("resetLayout").style.display=editing?"inline-block":"none";
+}
+function typeName(t){return ({toggle:"Schalter",url:"Link öffnen",folder:"Ordner",timer:"Timer",message:"Aktion / Hinweis"})[t]||"Taste"}
+function runKey(k){
+ if(k.type==="folder"){currentFolder=k.id;page=0;render();setStatus("Ordner „"+k.label+"“ geöffnet.");return}
+ if(k.type==="toggle"){k.value=!k.value;save();render();setStatus(k.label+": "+(k.value?"EIN":"AUS")+" (nur innerhalb dieser Web-App).");return}
+ if(k.type==="url"){if(k.url)window.open(k.url,"_blank","noopener");else setStatus("Für diese Taste wurde noch kein Link eingetragen.");return}
+ if(k.type==="timer"){document.getElementById("timerStart").click();setStatus("Stream-Timer gestartet.");return}
+ if(k.type==="message"){setStatus(k.message||k.label+" ausgewählt.");return}
+}
+function openEditor(id,slot){
+ const target=id?findKey(state.keys,id):null;editTarget={id:id||null,slot:slot};
+ const body=document.getElementById("modalBody");
+ const k=target||{label:"Neue Taste",icon:"⭐",type:"message",color:"#168cff",url:"",message:"Aktion ausgewählt."};
+ body.innerHTML=
+ '<div class="field"><label>Name</label><input id="fLabel" maxlength="28" value="'+esc(k.label)+'"></div>'+
+ '<div class="row2"><div class="field"><label>Symbol / Emoji</label><input id="fIcon" maxlength="5" value="'+esc(k.icon)+'"></div><div class="field"><label>Farbe</label><input id="fColor" type="color" value="'+esc(k.color||"#168cff")+'"></div></div>'+
+ '<div class="field"><label>Aktion</label><select id="fType"><option value="message">Hinweis anzeigen</option><option value="toggle">Ein/Aus-Schalter (nur App)</option><option value="url">Website öffnen</option><option value="folder">Ordner öffnen</option><option value="timer">Stream-Timer starten</option></select></div>'+
+ '<div class="field" id="urlField"><label>Website-Adresse</label><input id="fUrl" type="url" placeholder="https://..." value="'+esc(k.url||"")+'"></div>'+
+ '<div class="field" id="messageField"><label>Hinweistext</label><input id="fMessage" maxlength="160" value="'+esc(k.message||"")+'"></div>'+
+ '<p class="hint">Du kannst jede virtuelle Taste anpassen. Echte Geräte- und OBS-Aktionen benötigen später eine zusätzliche Verbindung.</p>'+
+ '<div class="row2"><button class="mutedbtn" id="moveUp">↑ Nach oben</button><button class="mutedbtn" id="moveDown">↓ Nach unten</button></div>';
+ document.getElementById("fType").value=k.type;
+ const type=document.getElementById("fType");
+ function fields(){document.getElementById("urlField").style.display=type.value==="url"?"grid":"none";document.getElementById("messageField").style.display=type.value==="message"?"grid":"none"}
+ type.onchange=fields;fields();
+ document.getElementById("moveUp").onclick=()=>moveKey(-1);
+ document.getElementById("moveDown").onclick=()=>moveKey(1);
+ document.getElementById("deleteKey").style.display=target?"inline-block":"none";
+ document.getElementById("modalTitle").textContent=target?"Taste bearbeiten":"Taste hinzufügen";
+ document.getElementById("modalBackdrop").classList.add("open");
+}
+function moveKey(delta){
+ if(!editTarget||!editTarget.id)return;
+ const list=parentList(editTarget.id,state.keys),i=list.findIndex(x=>x.id===editTarget.id),j=i+delta;
+ if(j<0||j>=list.length)return;
+ const temp=list[i];list[i]=list[j];list[j]=temp;save();render();setStatus("Tasten-Reihenfolge geändert.");
+}
+function closeModal(){document.getElementById("modalBackdrop").classList.remove("open");editTarget=null}
+document.getElementById("saveKey").onclick=()=>{
+ if(!editTarget)return;
+ const label=document.getElementById("fLabel").value.trim();if(!label){setStatus("Bitte gib einen Namen ein.");return}
+ const type=document.getElementById("fType").value,id=editTarget.id||("key-"+Date.now());
+ const item={id,label,icon:document.getElementById("fIcon").value.trim()||"⭐",type,color:document.getElementById("fColor").value};
+ if(type==="url"){item.url=document.getElementById("fUrl").value.trim();if(item.url&&!/^https?:\/\//i.test(item.url)){setStatus("Bitte eine vollständige Adresse mit https:// eingeben.");return}}
+ if(type==="message")item.message=document.getElementById("fMessage").value.trim();
+ if(type==="folder")item.children=(findKey(state.keys,id)||{}).children||[];
+ if(type==="toggle")item.value=(findKey(state.keys,id)||{}).value||false;
+ const list=currentList();
+ if(editTarget.id){const idx=list.findIndex(x=>x.id===editTarget.id);if(idx>=0)list[idx]=item}
+ else{const pos=typeof editTarget.slot==="number"?Math.min(editTarget.slot,list.length):list.length;list.splice(pos,0,item)}
+ save();closeModal();render();setStatus("Taste gespeichert.");
+};
+document.getElementById("deleteKey").onclick=()=>{
+ if(!editTarget||!editTarget.id)return;const list=parentList(editTarget.id,state.keys),i=list.findIndex(x=>x.id===editTarget.id);if(i>=0)list.splice(i,1);save();closeModal();render();setStatus("Taste gelöscht.")
+};
+document.getElementById("cancelModal").onclick=closeModal;
+document.getElementById("modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")closeModal()};
+document.getElementById("editBtn").onclick=()=>{editing=!editing;render();setStatus(editing?"Bearbeitungsmodus: Tippe eine Taste zum Anpassen an.":"Bearbeitung beendet.")};
+document.getElementById("addBtn").onclick=()=>openEditor(null);
+document.getElementById("backBtn").onclick=()=>{currentFolder=null;page=0;render()};
+document.getElementById("prevPage").onclick=()=>{page=Math.max(0,page-1);render()};
+document.getElementById("nextPage").onclick=()=>{page++;render()};
+document.getElementById("resetLayout").onclick=()=>{if(confirm("Alle Tasten auf das LIANUS-Standardlayout zurücksetzen?")){state={keys:clone(defaults)};currentFolder=null;page=0;save();render();setStatus("Standardlayout wiederhergestellt.")}};
+document.getElementById("timerStart").onclick=()=>{if(timerRunning)return;timerRunning=true;timerInterval=setInterval(()=>{timerSeconds++;drawTimer()},1000);setStatus("Stream-Timer läuft.")};
+document.getElementById("timerPause").onclick=()=>{timerRunning=false;clearInterval(timerInterval);setStatus("Stream-Timer pausiert.")};
+document.getElementById("timerReset").onclick=()=>{timerRunning=false;clearInterval(timerInterval);timerSeconds=0;drawTimer();setStatus("Stream-Timer zurückgesetzt.")};
+function drawTimer(){const h=Math.floor(timerSeconds/3600),m=Math.floor(timerSeconds%3600/60),s=timerSeconds%60;document.getElementById("timer").textContent=[h,m,s].map(x=>String(x).padStart(2,"0")).join(":")}
+document.getElementById("openTwitch").onclick=()=>window.open("https://www.twitch.tv/","_blank","noopener");
+document.getElementById("openCamo").onclick=()=>{setStatus("Camo Studio auf deinem iPad öffnen. Die Website kann die App nicht direkt steuern.")};
+document.getElementById("openHue").onclick=()=>window.open("https://www.philips-hue.com/","_blank","noopener");
+document.getElementById("settingsBtn").onclick=()=>{setStatus("Einstellungen: Nutze Bearbeiten für Tasten. Deine Änderungen werden automatisch lokal gespeichert.")};
+document.getElementById("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="lianus-streamdeck-backup.json";a.click();URL.revokeObjectURL(url);setStatus("Backup exportiert.")};
+document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
+document.getElementById("importFile").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!parsed||!Array.isArray(parsed.keys))throw Error("Ungültiges Backup");state=parsed;save();currentFolder=null;page=0;render();setStatus("Backup importiert.")}catch(err){setStatus("Backup konnte nicht gelesen werden.")}e.target.value=""};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+render();drawTimer();
+})();
+</script>
+</body>
+</html>
