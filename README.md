@@ -1,17 +1,21 @@
 # LIANUS Stream Deck
 
-Native iPadOS app prototype for the Elgato Stream Deck Mini using Elgato's official [Stream Deck Kit for iPad](https://github.com/elgatosf/streamdeck-kit-ipad).
+A customizable, iPad-friendly web control dashboard with a dark navy / cyan LIANUS look.
 
-## Current prototype
-- Six-key Mini layout with dark navy / cyan LIANUS styling.
-- Microphone mute state toggle (app UI / device key state only; it does not yet mute the RØDE/Focusrite audio path).
-- Hue and Scenes folder navigation prototypes.
-- iPad dashboard showing connection status and stream timer display.
+## Web app features
+- 3 × 2 virtual Stream Deck layout with folders and multiple pages.
+- Edit button names, emoji/icons, colors, and actions.
+- Local toggle buttons, URL buttons, folder navigation, message actions, and timer.
+- Reorder keys, delete keys, add keys, and restore the default layout.
+- Export/import a JSON backup.
+- Responsive layout designed for iPad split-screen.
+- PWA manifest and service worker for adding to the iPad Home Screen and basic offline use.
 
-## Important limitations
-This is an early prototype. Twitch chat, viewer count, Philips Hue control, scene switching, and actual microphone/audio muting require integrations with those services and/or the streaming software. A Stream Deck key can only control those systems when a supported control path is connected.
+## Open / install
+Deploy this repository as a static website over HTTPS. On iPad, open the deployed URL in Safari, tap Share, then **Add to Home Screen**.
 
-The Elgato SDK requires Stream Deck Connect and the iPadOS **Communicates with Drivers** entitlement. Building a simulator app does not grant that entitlement or prove that a signed app can be installed on a physical iPad.
+## Important hardware limitations
+This is a web app. It controls its own virtual buttons and timer only. A normal browser website cannot directly program or trigger the physical keys of an Elgato Stream Deck Mini, mute the RØDE/Focusrite audio path, control OBS scenes, fetch live Twitch viewer counts, or operate Philips Hue without additional integrations and permissions. The existing native iPad SDK prototype remains separate.
 
-## Build
-The Xcode project is generated from `project.yml` using XcodeGen. See GitHub Actions for the simulator build check.
+## Native iPad app prototype
+See [Elgato Stream Deck Kit for iPad](https://github.com/elgatosf/streamdeck-kit-ipad). A simulator build does not prove that a signed app can be installed on a physical iPad.
