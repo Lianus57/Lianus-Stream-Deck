@@ -1,0 +1,12 @@
+{
+  "name": "LIANUS Stream Deck",
+  "short_name": "LIANUS Deck",
+  "description": "Persönliches Stream-Control-Dashboard",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080e19",
+  "theme_color": "#080e19",
+  "orientation": "any",
+  "icons": []
+}
