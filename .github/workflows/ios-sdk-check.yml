@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-ipad-simulator:
+  build:
     runs-on: macos-15
     steps:
       - name: Check out LIANUS project
@@ -26,13 +26,36 @@ jobs:
         working-directory: LIANUSStreamDeck
         run: xcodegen generate --spec project.yml
 
-      - name: Build LIANUS app for iPad Simulator
+      - name: Resolve Elgato Stream Deck SDK
+        working-directory: LIANUSStreamDeck
+        run: xcodebuild -resolvePackageDependencies -project LIANUSStreamDeck.xcodeproj -scheme LIANUSStreamDeck
+
+      - name: Build for iPad Simulator
         working-directory: LIANUSStreamDeck
         run: |
           xcodebuild \
             -project LIANUSStreamDeck.xcodeproj \
             -scheme LIANUSStreamDeck \
             -destination "generic/platform=iOS Simulator" \
-            -skipMacroValidation \
+            -derivedDataPath build/simulator \
             CODE_SIGNING_ALLOWED=NO \
             build
+
+      - name: Build for real iPad (unsigned)
+        working-directory: LIANUSStreamDeck
+        run: |
+          xcodebuild \
+            -project LIANUSStreamDeck.xcodeproj \
+            -scheme LIANUSStreamDeck \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build/device \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Upload unsigned iPad app for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: LIANUS-iPad-app-unsigned
+          path: LIANUSStreamDeck/build/device/Build/Products/Debug-iphoneos/LIANUSStreamDeck.app
+          if-no-files-found: error
+          retention-days: 7
